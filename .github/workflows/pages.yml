@@ -1,0 +1,41 @@
+# Pages: publishes the folder Site on GitHub Pages, at https://aggiolabs.app, on each push to main
+# that changes it, or by hand from the Actions tab. It needs no secret, but Pages turned on with
+# GitHub Actions as its source and aggiolabs.app as its custom domain (Settings > Pages).
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time; a newer push waits for the one running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Publishing on Pages writes to it, and proves who publishes with a token of OpenID Connect.
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: Site
+      - name: Publish on Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
