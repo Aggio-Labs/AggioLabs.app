@@ -1,0 +1,12 @@
+<!-- favicon.svg: the ribbon mark of Aggio Labs, white on its blue, for the tab of the browser. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <mask id="ribbon" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+    <rect x="-8" y="-8" width="80" height="80" fill="#fff"/>
+    <path d="M26.34 13.13C28.5 14.88 30.5 17.5 32 21 33.5 24.5 35.5 27.13 37.66 28.88" fill="none" stroke="#000" stroke-width="16"/>
+  </mask>
+  <rect width="64" height="64" rx="14" fill="#0b3fa8"/>
+  <g transform="translate(9.6 9) scale(.7)" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+    <path d="M12 21C12 7 26 7 32 21 38 35 52 35 52 21 52 7 38 7 32 21 26 35 12 35 12 21Z" mask="url(#ribbon)"/>
+    <path d="M19.75 10.5C24 10.5 29 14 32 21 35 28 40 31.5 44.25 31.5M52 21V43C52 53 45 57 35 55"/>
+  </g>
+</svg>
