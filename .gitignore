@@ -1,0 +1,6 @@
+# What the tools and the computers make: the packages of npm and the files of the systems.
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
