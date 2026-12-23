@@ -283,11 +283,12 @@ footer a {
 /* The dark mode of the device */
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #0c1120;
-        --surface: #151c30;
-        --text: #eef1f8;
-        --text-muted: #a5afc4;
-        --line: #2a334a;
+        --bar: #252525;
+        --background: #191919;
+        --surface: #252525;
+        --text: #f2f2f2;
+        --text-muted: #adadad;
+        --line: #3b3b3b;
     }
 
     .bandolo {
